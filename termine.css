@@ -1,0 +1,253 @@
+/* Termine – Admin (admin-termine.php) und Schüler (termine.php). Farben wie im Rest der Plattform. */
+:root{
+  --tm-prussian:#1E3A5F; --tm-prussian-2:#16304E; --tm-ink:#1B2430; --tm-soft:#4B5563;
+  --tm-line:#D8D9D2; --tm-paper:#F4F5F1; --tm-white:#FFFFFF; --tm-brick:#B3492F; --tm-green:#2F7D4F;
+}
+
+/* Grundwerte für die Schülerseite: header.php erwartet diese Variablen (sonst sieht die Kopfzeile ungestaltet aus).
+   Nur an .tm-seite gebunden, damit die Admin-Seite (admin.css) unverändert bleibt. */
+.tm-seite{
+  --white:#FFFFFF; --ink:#1B2430; --ink-soft:#4B5563; --line:#D8D9D2; --prussian:#1E3A5F; --brick:#B3492F; --paper:#F4F5F1;
+  margin:0; background:var(--paper); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+
+/* Seitenrahmen der Schülerseite (die Admin-Seite nutzt .ad-wrap aus admin.css) */
+.tm-wrap{ max-width:1040px; margin:0 auto; padding:40px 24px 64px; color:var(--tm-ink); font-family:system-ui,sans-serif; }
+.tm-wrap, .tm-wrap *, .tm-wrap *::before, .tm-wrap *::after{ box-sizing:border-box; }
+.tm-wrap h1{ margin:0; font-size:26px; line-height:1.25; }
+.tm-wrap h2{ margin:0; font-size:18px; }
+.tm-eyebrow{ margin-bottom:6px; font-size:13px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--tm-brick); }
+.tm-sub{ margin:8px 0 0; max-width:640px; font-size:14.5px; line-height:1.55; color:var(--tm-soft); }
+.tm-panel{ margin-top:24px; padding:20px 22px; background:var(--tm-white); border:1px solid var(--tm-line); border-radius:16px; }
+.tm-note{ margin:6px 0 0; font-size:13px; line-height:1.5; color:var(--tm-soft); }
+.tm-leer{ margin-top:14px; padding:20px; text-align:center; font-size:14px; color:var(--tm-soft); border:1px dashed var(--tm-line); border-radius:12px; }
+.tm-klein{ font-size:12.5px; color:var(--tm-soft); }
+
+/* Meldungen */
+.tm-flash{ margin-top:20px; padding:12px 16px; border-radius:12px; font-size:14px; line-height:1.5; border:1px solid; }
+.tm-flash-ok{ background:rgba(47,125,79,0.08); border-color:rgba(47,125,79,0.35); }
+.tm-flash-fehler{ background:rgba(179,73,47,0.08); border-color:rgba(179,73,47,0.35); }
+.tm-flash-hinweis{ background:rgba(30,58,95,0.06); border-color:var(--tm-line); }
+
+/* Buttons */
+.tm-btn{
+  display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 18px;
+  border-radius:11px; font:inherit; font-size:14.5px; font-weight:650; cursor:pointer; text-decoration:none;
+  border:1px solid var(--tm-prussian); background:var(--tm-prussian); color:var(--tm-white);
+}
+.tm-btn:hover{ background:var(--tm-prussian-2); }
+.tm-btn:focus-visible{ outline:2px solid var(--tm-prussian); outline-offset:2px; }
+.tm-btn-ghost{ background:var(--tm-white); color:var(--tm-prussian); }
+.tm-btn-ghost:hover{ background:rgba(30,58,95,0.06); }
+.tm-btn-warn{ background:var(--tm-white); color:var(--tm-brick); border-color:rgba(179,73,47,0.5); }
+.tm-btn-warn:hover{ background:rgba(179,73,47,0.08); }
+.tm-btn[disabled]{ opacity:.45; cursor:not-allowed; }
+.tm-btn[disabled]:hover{ background:var(--tm-prussian); }
+
+/* Formular (Admin) */
+.tm-form{ margin-top:14px; display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:14px; align-items:end; }
+.tm-feld{ display:flex; flex-direction:column; gap:6px; min-width:0; }
+.tm-feld label{ font-size:13px; font-weight:650; color:var(--tm-soft); }
+.tm-feld input, .tm-feld select{
+  width:100%; min-height:44px; padding:0 12px; font:inherit; font-size:15px; color:var(--tm-ink);
+  background:var(--tm-white); border:1px solid var(--tm-line); border-radius:11px;
+}
+.tm-feld input:focus-visible, .tm-feld select:focus-visible{ outline:2px solid var(--tm-prussian); outline-offset:1px; }
+.tm-feld.is-aus{ opacity:.5; }
+.tm-feld-breit{ grid-column:1 / -1; }
+
+/* Tage + Termin-Liste */
+.tm-tag{ margin:22px 0 8px; font-size:15px; font-weight:700; color:var(--tm-prussian); }
+.tm-liste{ list-style:none; margin:10px 0 0; padding:0; display:grid; gap:8px; }
+.tm-tag + .tm-liste{ margin-top:0; }
+.tm-item{
+  display:grid; grid-template-columns:150px 1fr auto; gap:6px 16px; align-items:center;
+  padding:12px 14px; background:var(--tm-white); border:1px solid var(--tm-line); border-radius:12px;
+}
+.tm-item-abgesagt{ background:var(--tm-paper); }
+.tm-item-abgesagt .tm-zeit strong{ text-decoration:line-through; color:var(--tm-soft); }
+.tm-zeit{ display:flex; flex-direction:column; gap:2px; font-variant-numeric:tabular-nums; }
+.tm-zeit span{ font-size:12.5px; color:var(--tm-soft); }
+.tm-info{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; min-width:0; font-size:14.5px; }
+.tm-info a{ color:var(--tm-prussian); font-weight:650; }
+.tm-notiz{ color:var(--tm-soft); overflow-wrap:anywhere; }
+.tm-schueler{ display:inline-flex; flex-wrap:wrap; gap:0 6px; }
+.tm-aktionen{ display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+.tm-aktionen form{ margin:0; }
+
+.tm-status{ display:inline-flex; align-items:center; gap:6px; padding:2px 10px; border-radius:999px; font-size:12.5px; font-weight:700; white-space:nowrap; }
+.tm-status-frei{ color:var(--tm-green); background:rgba(47,125,79,0.1); }
+.tm-status-gebucht{ color:var(--tm-prussian); background:rgba(30,58,95,0.1); }
+.tm-status-abgesagt{ color:var(--tm-brick); background:rgba(179,73,47,0.1); }
+
+/* Freie Zeiten als Karten (Schüler) */
+.tm-slots{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:10px; }
+.tm-slot{ display:flex; flex-direction:column; gap:6px; padding:12px 14px; background:var(--tm-white); border:1px solid var(--tm-line); border-radius:12px; }
+.tm-slot-zeit{ font-size:18px; font-weight:750; color:var(--tm-prussian); font-variant-numeric:tabular-nums; }
+.tm-slot form{ margin:6px 0 0; }
+.tm-slot .tm-btn{ width:100%; }
+
+@media (max-width:700px){
+  .tm-wrap{ padding:24px 16px 48px; }
+  .tm-wrap h1{ font-size:22px; }
+  .tm-panel{ padding:16px 14px; }
+  .tm-item{ grid-template-columns:1fr; }
+  .tm-aktionen{ justify-content:flex-start; }
+  .tm-aktionen .tm-btn{ flex:1 1 auto; }
+}
+
+/* Kalender (Monatsansicht) */
+.tm-kal-kopf{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin:14px 0 10px; }
+.tm-kal-titel{ font-size:16px; font-weight:700; color:var(--tm-prussian); text-align:center; }
+.tm-kal-nav{ min-width:44px; padding:0 12px; font-size:22px; line-height:1; }
+.tm-kal-nav.is-aus{ opacity:.35; cursor:not-allowed; }
+.tm-kal-raster{ display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:6px; }
+.tm-kal-wt{ padding:4px 0; text-align:center; font-size:12px; font-weight:700; color:var(--tm-soft); }
+.tm-kal-tag{
+  display:flex; flex-direction:column; gap:4px; min-height:68px; padding:6px 7px;
+  background:var(--tm-white); border:1px solid var(--tm-line); border-radius:10px;
+  color:var(--tm-ink); text-decoration:none; font-variant-numeric:tabular-nums;
+}
+a.tm-kal-tag:hover{ background:rgba(30,58,95,0.06); }
+a.tm-kal-tag:focus-visible{ outline:2px solid var(--tm-prussian); outline-offset:2px; }
+.tm-kal-tag.is-leer{ background:var(--tm-paper); color:var(--tm-soft); }
+.tm-kal-vorbei{ opacity:.65; }
+.tm-kal-gewaehlt{ border-color:var(--tm-prussian); box-shadow:0 0 0 2px var(--tm-prussian) inset; opacity:1; }
+.tm-kal-nr{ font-size:13px; font-weight:700; }
+.tm-kal-heute .tm-kal-nr{
+  display:inline-flex; align-items:center; justify-content:center; align-self:flex-start;
+  min-width:24px; height:24px; padding:0 4px; border-radius:999px; background:var(--tm-prussian); color:var(--tm-white);
+}
+.tm-kal-marken{ display:flex; flex-wrap:wrap; gap:3px; }
+.tm-kal-b{ display:inline-block; min-width:20px; padding:0 6px; border-radius:999px; font-size:11.5px; font-weight:700; line-height:18px; text-align:center; }
+.tm-kal-b-frei{ color:var(--tm-green); background:rgba(47,125,79,0.12); }
+.tm-kal-b-gebucht{ color:var(--tm-prussian); background:rgba(30,58,95,0.12); }
+.tm-kal-b-abgesagt{ color:var(--tm-brick); background:rgba(179,73,47,0.12); }
+.tm-kal-legende{ list-style:none; margin:12px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px 16px; font-size:12.5px; color:var(--tm-soft); }
+.tm-kal-legende li{ display:inline-flex; align-items:center; gap:6px; }
+.tm-tag-link{ margin-left:10px; font-size:13px; font-weight:600; }
+
+@media (max-width:700px){
+  .tm-kal-raster{ gap:3px; }
+  .tm-kal-tag{ min-height:54px; padding:4px; }
+  .tm-kal-b{ min-width:16px; padding:0 4px; font-size:10.5px; line-height:16px; }
+}
+
+/* Sperr-Box: Termine nur für Käufer (2026-12-10), neue Farbpalette */
+.tm-sperre{ border-top:5px solid #D9A441; }
+.tm-sperre h2{ color:#0B1F3A; }
+.tm-sperre-aktionen{ display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+.tm-sperre-aktionen .tm-btn{ text-decoration:none; display:inline-block; }
+
+/* Wochentag-Auswahl beim Massen-Anlegen (2026-12-10) */
+.tm-tage{ display:flex; gap:8px; flex-wrap:wrap; }
+.tm-tag-check{ display:inline-flex; align-items:center; gap:6px; padding:8px 12px; border:1px solid var(--tm-line); border-radius:10px; background:var(--tm-white); cursor:pointer; font-size:14px; }
+.tm-tag-check:has(input:checked){ border-color:#1D4ED8; background:#E8EEFB; font-weight:700; }
+
+/* Kalender-Auswahl im Admin-Formular (2026-12-10) */
+.tm-wahl{ max-width:520px; }
+.tm-wahl-tag{ padding:10px 0; border:1px solid var(--tm-line); border-radius:10px; background:var(--tm-white); font-size:14px; font-weight:600; cursor:pointer; }
+.tm-wahl-tag:hover:not(:disabled){ border-color:#1D4ED8; }
+.tm-wahl-tag:disabled{ opacity:.35; cursor:not-allowed; }
+.tm-wahl-tag.is-heute{ box-shadow:0 0 0 2px #D9A441 inset; }
+.tm-wahl-tag.is-gewaehlt{ background:#1D4ED8; border-color:#1D4ED8; color:#fff; }
+
+/* Schnellwahl über dem Kalender (2026-12-10) */
+.tm-schnellwahl{ display:flex; gap:8px; flex-wrap:wrap; margin:4px 0 8px; }
+.tm-chip{ padding:8px 14px; border:1px solid var(--tm-line); border-radius:999px; background:var(--tm-white); font-size:13px; font-weight:650; cursor:pointer; }
+.tm-chip:hover{ border-color:#1D4ED8; color:#1D4ED8; }
+.tm-chip-leeren:hover{ border-color:#C2410C; color:#C2410C; }
+
+/* Ruhige Terminbuchung V2 (2026-12-19): hell wie Calendly, keine dunklen Karten.
+   Nur Schülerseite (.tm2-/.tm3-), Admin-Klassen oben bleiben unverändert. */
+.tm-seite{ background:#F5F7FB; }
+.tm2-kopf h1{ color:#1B2430; font-weight:700; }
+.tm-eyebrow{ color:#1D4ED8; }
+.tm2-panel{ border-color:#E5EAF1; box-shadow:0 1px 3px rgba(27,36,48,.04); }
+.tm2-panel h2{ color:#1B2430; font-size:16px; font-weight:700; }
+.tm2-mein{ border-inline-start:3px solid #1E7A4F; }
+.tm2-mein.tm-item-abgesagt{ border-inline-start-color:#C2410C; }
+
+/* Buchen-Pille (Schritt 2) */
+.tm3-buchen{ min-height:38px; padding:0 20px; border-radius:999px; background:#1D4ED8; border-color:#1D4ED8; font-size:14px; font-weight:600; }
+.tm3-buchen:hover{ background:#1E40AF; }
+.tm3-buchen[disabled]:hover{ background:#1D4ED8; }
+.tm3-rel{ color:#B07D1E; font-size:13px; font-weight:700; }
+
+/* Tag wählen: helle Chips */
+.tm2-chips{ display:flex; gap:8px; margin-top:14px; padding-bottom:8px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:thin; }
+.tm2-chip{ flex:0 0 auto; min-width:72px; display:flex; flex-direction:column; align-items:center; gap:1px; padding:10px 8px; border:1px solid #E5EAF1; border-radius:12px; background:#fff; color:#1B2430; text-decoration:none; }
+.tm2-chip.hat-frei:hover{ border-color:#1D4ED8; }
+.tm2-chip.aktiv{ background:#1D4ED8; border-color:#1D4ED8; color:#fff; }
+.tm2-chip.leer{ background:#F8FAFC; color:#9AA5B1; }
+.tm2-chip-wt{ font-size:12px; font-weight:600; color:#64748B; }
+.tm2-chip.aktiv .tm2-chip-wt{ color:rgba(255,255,255,.85); }
+.tm2-chip.leer .tm2-chip-wt{ color:#B6C0CC; }
+.tm2-chip-nr{ font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; }
+.tm2-chip-anzahl{ font-size:11.5px; color:#94A3B8; }
+.tm2-chip.aktiv .tm2-chip-anzahl{ color:rgba(255,255,255,.85); }
+
+
+/* Kalender: ruhiger Text-Button */
+.tm2-kalender summary{ cursor:pointer; list-style:none; }
+.tm2-kalender summary::-webkit-details-marker{ display:none; }
+.tm2-kalender-knopf{ display:inline-flex; align-items:center; gap:8px; padding:6px 2px; color:#1D4ED8; font-weight:600; font-size:14.5px; background:none; border:0; }
+.tm2-kalender-knopf:hover{ text-decoration:underline; }
+.tm2-kalender[open] .tm2-kalender-knopf{ color:#1B2430; }
+
+
+/* Einfache Terminbuchung, nur EIN Weg (2026-12-19): Schritt 1 Tag, Schritt 2 Uhrzeit,
+   Kalender nur als kleiner Link, „Meine Termine" kompakt unten. Nur Schülerseite. */
+.tm-wrap{ max-width:780px; padding-top:32px; }
+.tm2-kopf h1{ font-size:28px; }
+.tm-seite .tm-btn{ background:#1D4ED8; border-color:#1D4ED8; }
+.tm-seite .tm-btn:hover{ background:#1E40AF; }
+.tm-seite .tm-btn-ghost{ background:#fff; color:#1D4ED8; }
+.tm-seite .tm-btn-ghost:hover{ background:#EFF4FE; }
+.tm-seite .tm-btn-warn{ background:#fff; color:#B3492F; border-color:rgba(179,73,47,.5); }
+.tm-seite .tm-btn-warn:hover{ background:rgba(179,73,47,.08); }
+.tm-seite .tm-btn[disabled]:hover{ background:#1D4ED8; }
+
+.tm4-panel{ margin-top:20px; }
+.tm4-limit{ margin:0 0 16px; }
+.tm4-schritt{ font-size:16px; font-weight:700; color:#1B2430; }
+.tm4-schritt2{ margin-top:22px; }
+.tm4-panel .tm2-chips{ margin-top:12px; }
+.tm2-chip:focus-visible{ outline:2px solid #1D4ED8; outline-offset:2px; }
+.tm2-chip.leer.aktiv{ background:#1D4ED8; border-color:#1D4ED8; color:#fff; }
+.tm2-chip.leer.aktiv .tm2-chip-wt, .tm2-chip.leer.aktiv .tm2-chip-anzahl{ color:rgba(255,255,255,.85); }
+.tm4-datum{ margin:4px 0 12px; font-size:14px; color:#64748B; }
+
+/* Schritt 2: Zeilen mit Uhrzeit + Buchen-Button rechts */
+.tm4-zeiten{ list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+.tm4-zeile{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 14px; background:#fff; border:1px solid #D7E1F5; border-radius:14px; }
+.tm4-zeile:hover{ border-color:#1D4ED8; }
+.tm4-zeile-text{ display:flex; flex-direction:column; gap:1px; min-width:0; }
+.tm4-zeit{ font-size:17px; font-weight:700; color:#1B2430; font-variant-numeric:tabular-nums; }
+.tm4-zeile form{ margin:0; flex:0 0 auto; }
+
+/* Kalender nur eingeklappt als kleiner Text-Link */
+.tm4-monat{ margin-top:16px; }
+.tm4-monat-link{ display:inline-block; cursor:pointer; list-style:none; padding:4px 2px; font-size:13.5px; font-weight:600; color:#1D4ED8; }
+.tm4-monat-link::-webkit-details-marker{ display:none; }
+.tm4-monat-link:hover{ text-decoration:underline; }
+.tm4-monat-link:focus-visible{ outline:2px solid #1D4ED8; outline-offset:2px; border-radius:4px; }
+.tm4-monat[open] .tm4-monat-link{ color:#1B2430; }
+
+/* Meine Termine: kompakt unten */
+.tm4-meine{ margin-top:16px; padding:14px 18px; background:#F2F8F4; border-color:#CFE3D6; box-shadow:none; }
+.tm4-meine h2{ font-size:14px; }
+.tm4-meine .tm-leer{ margin:6px 0 0; padding:0; border:0; text-align:start; font-size:13.5px; }
+.tm4-meine .tm-liste{ margin-top:8px; gap:6px; }
+.tm4-meine .tm-item{ padding:9px 12px; font-size:13.5px; }
+.tm4-meine .tm-zeit strong{ font-size:13.5px; }
+.tm4-meine .tm-btn-warn{ min-height:34px; padding:0 14px; font-size:13px; border-radius:999px; }
+
+@media (max-width:700px){
+  .tm-wrap{ padding-top:24px; }
+  .tm2-kopf h1{ font-size:24px; }
+  .tm4-zeile{ gap:10px; padding:11px 12px; }
+  .tm4-zeit{ font-size:15.5px; }
+  .tm3-buchen{ padding:0 16px; }
+  .tm4-meine{ padding:12px 14px; }
+}
