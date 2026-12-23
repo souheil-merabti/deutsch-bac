@@ -1,0 +1,282 @@
+/* Learning Dashboard 2AS — nutzt dieselben Farben/Bausteine wie der Rest der Plattform. */
+:root{
+  --paper:#F4F5F1; --ink:#1B2430; --ink-soft:#4B5563;
+  --prussian:#1E3A5F; --prussian-2:#16304E; --line:#D8D9D2; --white:#FFFFFF; --brick:#B3492F;
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+body{ font-family:system-ui,sans-serif; background:var(--paper); color:var(--ink); min-height:100vh; }
+[hidden]{ display:none !important; }
+.visually-hidden{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+.wrap{ max-width:960px; margin:0 auto; padding:40px 24px 64px; }
+.page-head{ margin-bottom:8px; }
+.eyebrow{ font-size:13px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--prussian); margin-bottom:6px; }
+h1{ font-size:26px; line-height:1.25; }
+.sub{ margin-top:8px; color:var(--ink-soft); font-size:14.5px; line-height:1.55; }
+
+.empty-state{ margin-top:32px; padding:32px 24px; background:var(--white); border:1px solid var(--line); border-radius:16px; text-align:center; }
+.empty-state h2{ font-size:17px; margin-bottom:8px; }
+.empty-state p{ color:var(--ink-soft); font-size:14px; line-height:1.6; }
+.empty-state a{ color:var(--prussian); font-weight:600; }
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  padding:9px 15px; border-radius:10px; font:inherit; font-size:13.5px; font-weight:600;
+  text-decoration:none; cursor:pointer; border:1px solid var(--line); background:var(--white); color:var(--prussian);
+  transition:background .15s ease, border-color .15s ease;
+}
+.btn:hover{ border-color:var(--prussian); }
+.btn.primary{ background:var(--prussian); border-color:var(--prussian); color:var(--white); }
+.btn.primary:hover{ background:var(--prussian-2); }
+
+/* ---------- Semester-Badge / Chips ---------- */
+.semester-badge{
+  display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+  color:var(--brick); border:1px solid rgba(179,73,47,0.4); border-radius:999px; padding:2px 10px; white-space:nowrap;
+}
+.chip-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.chip{
+  display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px;
+  background:var(--white); border:1px solid var(--line); color:var(--ink); font-size:13px; font-weight:600; text-decoration:none;
+}
+.chip:hover{ border-color:var(--prussian); }
+.chip.active{ background:var(--prussian); border-color:var(--prussian); color:var(--white); }
+
+/* ---------- Übersicht: Suche + Semester ---------- */
+.lektionen-suche{ margin:18px 0 6px; max-width:520px; }
+.lektionen-suche-input{
+  width:100%; padding:12px 14px; font:inherit; font-size:15px; color:var(--ink);
+  background:var(--white); border:1px solid var(--line); border-radius:12px; outline:none;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+.lektionen-suche-input:focus{ border-color:var(--prussian); box-shadow:0 0 0 3px rgba(30,58,95,0.12); }
+.suche-leer{ margin-top:22px; padding:18px; text-align:center; color:var(--ink-soft); font-size:14px; background:var(--white); border:1px dashed var(--line); border-radius:12px; }
+
+.semester{ margin-top:34px; scroll-margin-top:80px; }
+.semester-kopf{ display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+.semester-kopf h2{
+  font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+  color:var(--white); background:var(--prussian); border-radius:999px; padding:5px 14px;
+}
+.semester-meta{ font-size:13px; color:var(--ink-soft); }
+
+.lektion-karte{ background:var(--white); border:1px solid var(--line); border-radius:16px; margin-bottom:12px; overflow:hidden; }
+.lektion-karte-kopf{
+  display:flex; align-items:center; gap:12px; padding:14px 18px;
+  text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);
+}
+.lektion-karte-kopf:hover{ background:rgba(30,58,95,0.03); }
+.lektion-nr{
+  flex:0 0 auto; min-width:28px; height:28px; padding:0 7px; border-radius:8px;
+  display:inline-flex; align-items:center; justify-content:center;
+  background:var(--prussian); color:var(--white); font-size:13px; font-weight:700;
+}
+.lektion-karte-titel{ flex:1; font-size:16px; font-weight:700; }
+.lektion-karte-meta{ font-size:12.5px; color:var(--ink-soft); white-space:nowrap; }
+.einheiten-liste{ list-style:none; display:grid; grid-template-columns:repeat(2, 1fr); gap:8px; padding:12px 14px 14px; }
+.einheit-eintrag a{
+  display:flex; align-items:flex-start; gap:10px; padding:9px 11px; height:100%;
+  border:1px solid var(--line); border-radius:10px; color:var(--ink); text-decoration:none;
+  transition:border-color .15s ease, background .15s ease;
+}
+.einheit-eintrag a:hover{ border-color:var(--prussian); background:rgba(30,58,95,0.03); }
+.einheit-nr{
+  flex:0 0 auto; min-width:24px; height:24px; border-radius:7px;
+  display:inline-flex; align-items:center; justify-content:center;
+  background:rgba(30,58,95,0.10); color:var(--prussian); font-size:12px; font-weight:700;
+}
+.einheit-text{ font-size:13.5px; font-weight:600; line-height:1.35; }
+
+/* ---------- Lektionsseite ---------- */
+.lektion-aktionen{ display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+.einheit{
+  margin-top:30px; scroll-margin-top:80px;
+  background:var(--white); border:1px solid var(--line); border-radius:16px; padding:20px 22px 22px;
+}
+.einheit-kopf{ display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px; }
+.einheit-label{
+  display:inline-block; font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+  color:var(--white); background:var(--prussian); border-radius:999px; padding:5px 12px;
+}
+.einheit-titel{ font-size:19px; line-height:1.3; margin-bottom:14px; }
+
+.plan-block{ background:rgba(30,58,95,0.04); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+.plan-kopf{ font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:8px; }
+.plan-gruppe + .plan-gruppe{ margin-top:12px; }
+.plan-gruppe h3{ font-size:13px; color:var(--brick); margin-bottom:4px; }
+.plan-liste{ list-style:disc; padding-inline-start:20px; font-size:14px; line-height:1.55; color:var(--ink); }
+
+.pdf-block{ margin-top:16px; border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+.pdf-block-kopf{ display:flex; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+.pdf-block-titel{ font-size:14px; font-weight:700; }
+.pdf-block-seiten{ font-size:12.5px; color:var(--ink-soft); }
+.pdf-block-aktionen{ display:flex; flex-wrap:wrap; gap:8px; }
+.pdf-frame-wrap{ margin-top:12px; }
+.pdf-frame{ display:block; width:100%; height:640px; border:1px solid var(--line); border-radius:10px; background:var(--white); }
+
+.lektion-nav{ display:flex; justify-content:space-between; gap:12px; margin-top:34px; flex-wrap:wrap; }
+
+/* ---------- Video-Plätze ---------- */
+.video-platz{ border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--white); margin-top:16px; }
+.video-platz-kopf{ display:flex; flex-wrap:wrap; align-items:baseline; gap:8px; padding:12px 14px 10px; }
+.video-number{ font-size:12px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; color:var(--prussian); }
+.video-platz-sub{ font-size:12.5px; color:var(--ink-soft); }
+.video-thumb{
+  aspect-ratio:16/9; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg, rgba(30,58,95,0.10), rgba(30,58,95,0.04));
+}
+.video-thumb .play-icon{
+  width:40px; height:40px; border-radius:50%; background:rgba(30,58,95,0.15); color:var(--prussian);
+  display:flex; align-items:center; justify-content:center; font-size:15px;
+}
+.video-title-placeholder{ font-size:13.5px; color:var(--ink-soft); font-style:italic; padding:10px 14px 14px; }
+.video-frame{ aspect-ratio:16/9; background:#000; position:relative; }
+.wm-badge{
+  position:absolute; top:10px; left:12px; z-index:6; pointer-events:none;
+  font-size:12px; font-weight:600; letter-spacing:.02em;
+  color:rgba(255,255,255,.85); text-shadow:0 1px 3px rgba(0,0,0,.9), 0 0 8px rgba(0,0,0,.55);
+  transition:top .6s ease, left .6s ease, right .6s ease, bottom .6s ease;
+}
+.video-frame iframe, .video-frame video{ display:block; width:100%; height:100%; border:0; }
+
+/* ---------- Übungen ---------- */
+.lektion-wahl{ display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; margin-top:22px; }
+.lektion-wahl a{
+  display:flex; align-items:center; gap:12px; padding:16px 18px; background:var(--white);
+  border:1px solid var(--line); border-radius:14px; color:var(--ink); text-decoration:none; font-weight:700;
+}
+.lektion-wahl a:hover{ border-color:var(--prussian); }
+
+/* ---------- Responsive ---------- */
+@media (max-width:700px){
+  .wrap{ padding:28px 16px 48px; }
+  .einheiten-liste, .lektion-wahl{ grid-template-columns:1fr; }
+  .einheit{ padding:16px 14px 18px; }
+  .lektion-karte-meta{ display:none; }
+  .pdf-toggle{ display:none; }          /* Smartphone: PDF-Seite im neuen Tab öffnen */
+  .pdf-frame-wrap{ display:none; }
+}
+
+/* ---------- PDF-Seite (2as-pdf.php): Hefte + Spickzettel ---------- */
+.pdf-section-title{ display:flex; align-items:baseline; gap:10px; margin:30px 0 12px; font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--prussian); }
+.pdf-section-title span{ font-size:13px; font-weight:400; letter-spacing:0; text-transform:none; color:var(--ink-soft); }
+.pdf-row{ display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; background:var(--white); border:1px solid var(--line); border-radius:14px; padding:14px 18px; margin-bottom:10px; }
+.pdf-row-text strong{ display:block; font-size:15px; }
+.pdf-row-text span{ font-size:13px; color:var(--ink-soft); }
+.spick-grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; }
+.spick-card{ background:var(--white); border:1px solid var(--line); border-radius:16px; padding:16px 18px 18px; display:flex; flex-direction:column; gap:6px; }
+.spick-card h3{ font-size:16px; }
+.spick-card p{ font-size:13px; color:var(--ink-soft); line-height:1.5; flex:1; }
+.spick-card .meta{ font-size:11.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--brick); }
+.spick-card .pdf-block-aktionen{ margin-top:6px; }
+@media (max-width:700px){ .spick-grid{ grid-template-columns:1fr; } }
+
+/* ================================================================
+   UI/UX-Ueberarbeitung Lektionsseite (2as-lektion.php):
+   Ruhiger, weniger voll, klarer Weg: Statusleiste oben, Einheiten
+   als Karten, Ueberblick einklappbar, gesperrte Einheiten nur als
+   kompakte Zeile + EINE Kauf-Box am Ende der Lektion.
+   ================================================================ */
+html{ scroll-behavior:smooth; }
+.wrap{ max-width:880px; }
+
+/* Einheiten-Navigation bleibt beim Scrollen sichtbar */
+.chip-row{
+  position:sticky; top:10px; z-index:5;
+  background:var(--paper); padding:8px 10px; border:1px solid var(--line); border-radius:999px;
+}
+
+/* Statusleiste (Gratis / freigeschaltet) */
+.lock-banner{
+  display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  margin-top:16px; padding:12px 16px; font-size:14px; line-height:1.5;
+  background:#FBF0DA; border:1px solid #E8D48B; border-radius:12px;
+}
+.lock-banner.offen{ background:#E7F0E9; border-color:#BFD8C6; }
+.lock-banner .btn{ flex:0 0 auto; }
+
+/* Einheiten-Karten: etwas mehr Luft, dezenter Schatten */
+.einheit{ margin-top:22px; padding:22px 24px 24px; box-shadow:0 2px 10px rgba(27,36,48,0.04); }
+.einheit-titel{ margin-bottom:12px; }
+
+/* Gesperrte Einheit: nur eine Zeile statt grosser Box */
+.lock-row{
+  display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  border:1.5px dashed var(--line); border-radius:12px; padding:12px 14px; background:rgba(30,58,95,0.03);
+}
+.lock-row-text{ font-size:14px; font-weight:600; }
+.lock-row-ar{ color:var(--ink-soft); font-weight:400; margin-inline-start:6px; }
+
+/* Ueberblick einklappbar: standardmaessig zu, Inhalt erst auf Klick */
+details.plan-block{ margin-bottom:4px; }
+details.plan-block summary.plan-kopf{
+  cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:0; padding:2px 0;
+}
+details.plan-block summary.plan-kopf::-webkit-details-marker{ display:none; }
+details.plan-block[open ] summary.plan-kopf{ margin-bottom:8px; }
+.plan-toggle{ font-size:14px; color:var(--prussian); transition:transform .15s ease; }
+details.plan-block[open ] .plan-toggle{ transform:rotate(180deg); }
+
+/* Video steht im Mittelpunkt der Einheit */
+.video-platz{ margin-top:14px; box-shadow:0 2px 8px rgba(27,36,48,0.05); }
+
+@media (max-width:700px){
+  .chip-row{ border-radius:14px; }
+  .lock-banner .btn{ width:100%; }
+  .lock-row .btn{ width:100%; }
+}
+
+/* ================================================================
+   2AS-Uebersicht (2as-lektionen.php) wie die BAC-Uebersicht:
+   Lektion = Kapitel-Banner (farbig, ohne Foto), Einheiten =
+   Video-Karten mit Farb-Cover, Play-Button und Gratis-/Schloss-Badge.
+   ================================================================ */
+.lektion-karte{ border-radius:18px; box-shadow:0 2px 10px rgba(27,36,48,0.05); margin-bottom:26px; }
+.lektion-karte-kopf{
+  border-bottom:none; padding:16px 20px; color:#fff;
+  background:linear-gradient(120deg,#1E3A5F,#3E6DA3);
+}
+.lektion-karte-kopf:hover{ background:linear-gradient(120deg,#1E3A5F,#3E6DA3); filter:brightness(1.07); }
+.lektion-karte-kopf.g1{ background:linear-gradient(120deg,#1E3A5F,#3E6DA3); }
+.lektion-karte-kopf.g2{ background:linear-gradient(120deg,#0E4A2F,#2E7D5B); }
+.lektion-karte-kopf.g3{ background:linear-gradient(120deg,#7A3B10,#C07A2E); }
+.lektion-karte-kopf.g4{ background:linear-gradient(120deg,#5B2A6E,#8E5BA6); }
+.lektion-karte-kopf.g5{ background:linear-gradient(120deg,#8C2D1F,#C05A3A); }
+.lektion-karte-kopf.g6{ background:linear-gradient(120deg,#14505C,#2E8C9E); }
+.lektion-karte-kopf .lektion-nr{
+  background:rgba(255,255,255,.22); color:#fff; height:auto; min-width:0;
+  padding:4px 11px; border-radius:999px; font-size:11.5px; letter-spacing:.05em; text-transform:uppercase;
+}
+.lektion-karte-kopf .lektion-karte-titel{ color:#fff; font-size:17px; }
+.lektion-karte-kopf .lektion-karte-meta{ color:rgba(255,255,255,.85); }
+
+.einheiten-liste{ gap:12px; padding:14px; }
+.einheit-eintrag a.ekarte{
+  flex-direction:column; align-items:stretch; gap:0; padding:0; height:100%;
+  border-radius:14px; overflow:hidden; background:var(--white);
+  transition:box-shadow .15s ease, transform .15s ease, border-color .15s ease;
+}
+.einheit-eintrag a.ekarte:hover{ box-shadow:0 8px 22px rgba(27,36,48,.13); transform:translateY(-2px); background:var(--white); }
+.ekarte-cover{
+  position:relative; height:74px; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg,#1E3A5F,#3E6DA3);
+}
+.ekarte-cover.g1{ background:linear-gradient(135deg,#1E3A5F,#3E6DA3); }
+.ekarte-cover.g2{ background:linear-gradient(135deg,#0E4A2F,#2E7D5B); }
+.ekarte-cover.g3{ background:linear-gradient(135deg,#7A3B10,#C07A2E); }
+.ekarte-cover.g4{ background:linear-gradient(135deg,#5B2A6E,#8E5BA6); }
+.ekarte-cover.g5{ background:linear-gradient(135deg,#8C2D1F,#C05A3A); }
+.ekarte-cover.g6{ background:linear-gradient(135deg,#14505C,#2E8C9E); }
+.ekarte-play{
+  width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,.94); color:var(--prussian);
+  display:flex; align-items:center; justify-content:center; font-size:12px; padding-left:2px;
+  box-shadow:0 3px 8px rgba(0,0,0,.25);
+}
+.ekarte-ribbon{
+  position:absolute; top:7px; left:7px; background:rgba(27,36,48,.88); color:#fff;
+  font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:999px;
+}
+.ekarte-ribbon.ok{ background:#0E4A2F; }
+.ekarte-body{ display:flex; align-items:flex-start; gap:10px; padding:10px 12px 12px; }
